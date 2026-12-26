@@ -223,3 +223,14 @@
         gap: .8rem;
     }
 }
+
+/*** A pergunta mantém as quebras de linha de quem escreveu ***/
+.question-wrapper .question-content p{
+    white-space: pre-line;
+}
+
+/*** Alvo de toque de pelo menos 44 px ***/
+.question-wrapper .actions > .action,
+#question-form form footer button{
+    min-height: 44px;
+}

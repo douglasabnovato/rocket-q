@@ -68,3 +68,26 @@
 .modal-wrapper[hidden]{
     display: none;
 }
+
+/*** Celular: menos margem interna e um botão embaixo do outro ***/
+@media (max-width: 600px){
+    .modal-wrapper .modal{
+        padding: 3.2rem 1.6rem;
+    }
+
+    .modal-wrapper .modal input{
+        width: 100%;
+        margin-bottom: 2.4rem;
+    }
+
+    .modal-wrapper .modal .buttons{
+        flex-direction: column;
+        gap: .8rem;
+    }
+
+    .modal-wrapper .modal .buttons > button,
+    .modal-wrapper .modal .buttons > .button{
+        width: 100%;
+        margin-right: 0;
+    }
+}

@@ -66,7 +66,7 @@ Pré-requisito: Node.js 20 ou superior para rodar o app; 22.12 ou superior para 
 npm install
 npm run dev          # desenvolvimento com recarga automática (node --watch)
 npm start            # produção: node src/server.js
-npm test             # 18 testes de integração (node:test + supertest)
+npm test             # 21 testes de integração (node:test + supertest)
 npx playwright install chromium   # uma vez, para o teste no navegador
 npm run test:e2e     # fluxo no navegador com Playwright e axe (sobe o servidor sozinho, porta 3471; outra com E2E_PORT=3500)
 npm run init-db      # opcional: cria/atualiza o banco; o servidor já faz isso ao subir

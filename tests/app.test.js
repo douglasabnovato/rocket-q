@@ -204,4 +204,33 @@ test('a sala marca cada pergunta com data-id e tem o aviso de atualização', as
     assert.match(page.text, new RegExp(`<article class="question-wrapper" data-id="${id}">`))
     assert.match(page.text, /id="questions-status" role="status"/)
 })
+
+test('quem apresenta marca mais de 10 perguntas por minuto com a senha certa', async () => {
+    const roomId = await createRoom('segredo1')
+    for (let i = 1; i <= 12; i++) await ask(roomId, `Pergunta ${i}`)
+    for (const { id } of db.prepare('SELECT id FROM questions').all()) {
+        const response = await request(app).post(`/question/${roomId}/${id}/check`).type('form').send({ password: 'segredo1' })
+        assert.equal(response.headers.location, `/room/${roomId}?ok=marcada`)
+    }
+})
+
+test('500 caracteres com quebra de linha cabem, e caractere nulo não derruba', async () => {
+    const roomId = await createRoom()
+    const longa = await ask(roomId, 'a'.repeat(249) + '\r\n' + 'b'.repeat(250))
+    assert.equal(longa.headers.location, `/room/${roomId}?ok=pergunta-enviada`)
+    const nulo = await ask(roomId, '\u0000oi')
+    assert.equal(nulo.headers.location, `/room/${roomId}?ok=pergunta-enviada`)
+    assert.equal(db.prepare('SELECT title FROM questions ORDER BY id DESC').get().title, 'oi')
+})
+
+test('pedido ilegível mostra mensagem em português, sem texto técnico', async () => {
+    const roomId = await createRoom()
+    const grande = await ask(roomId, 'a'.repeat(11000))
+    assert.equal(grande.status, 413)
+    assert.match(grande.text, /Não foi possível ler o pedido/)
+    assert.doesNotMatch(grande.text, /too large/)
+    const endereco = await request(app).get('/room/%E0%A4%A')
+    assert.equal(endereco.status, 400)
+    assert.doesNotMatch(endereco.text, /decode/)
+})
 /* fim de app.test.js */
