@@ -70,13 +70,17 @@ export function textoDoAviso(novas) {
 /* Liga a atualização automática; devolve a função que consulta uma vez (útil em teste). */
 export default function iniciarAtualizacao({ roomId, lista, aviso, dialogoAberto, aoSumir }) {
     let atual = assinaturaDaPagina(lista)
+    let sumiu = false
 
     async function consultar() {
         if (document.hidden || dialogoAberto()) return
         let dados
         try {
             const resposta = await fetch(`/room/${roomId}/questions.json`, { headers: { Accept: 'application/json' } })
+            // Duas consultas podem estar no ar ao mesmo tempo: só a primeira resposta avisa.
+            if (sumiu) return
             if (resposta.status === 404) {
+                sumiu = true
                 // A sala não existe mais: na hospedagem gratuita o banco é apagado quando o servidor reinicia.
                 clearInterval(relogio)
                 document.removeEventListener('visibilitychange', aoVoltar)

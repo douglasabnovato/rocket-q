@@ -96,4 +96,30 @@ test('pergunta de outra pessoa aparece sem recarregar e é anunciada', async ({ 
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
     expect(violations.map((v) => v.id)).toEqual([])
 })
+
+test('sala apagada: um aviso só, envio desligado e o texto escrito continua lá', async ({ page }) => {
+    await page.goto('/create-pass')
+    await page.getByLabel('Senha de administração da sala').fill('senha-de-teste-3')
+    await page.getByRole('button', { name: 'Criar sala' }).click()
+    await expect(page).toHaveURL(/\/room\/\d{6}/)
+    const campo = page.getByLabel('O que você quer perguntar?')
+    await campo.fill('Pergunta ainda não enviada')
+
+    // Segura duas consultas no ar ao mesmo tempo e só depois responde às duas.
+    const seguras = []
+    await page.route('**/questions.json', (route) => { seguras.push(route) })
+    const voltarParaAba = () => page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')) })
+    await voltarParaAba()
+    await voltarParaAba()
+    await expect.poll(() => seguras.length).toBe(2)
+    await Promise.all(seguras.map((route) => route.fulfill({ status: 404, json: {} })))
+
+    const aviso = page.getByRole('alert').filter({ hasText: 'Esta sala não existe mais no servidor.' })
+    await expect(aviso).toBeVisible()
+    await page.waitForTimeout(300)
+    await expect(aviso).toHaveCount(1)
+    await expect(page.getByRole('button', { name: 'Enviar' })).toBeDisabled()
+    await expect(campo).not.toBeEditable()
+    await expect(campo).toHaveValue('Pergunta ainda não enviada')
+})
 /* fim de atualizacao.e2e.js */
