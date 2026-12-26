@@ -5,8 +5,10 @@
 </h4> 
 
 <p align="center">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" title="Rocket.Q" src="./.github/tela-4.jpg" width="100%">
+  <img alt="Início no computador: a ilustração, o campo Código da sala com o botão Entrar na sala e o botão Criar sala" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="O início no celular, com os mesmos campos e sem a ilustração" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
 </p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px.</sub></p>
 
 <p align="center">
   <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
