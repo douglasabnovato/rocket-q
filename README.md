@@ -5,8 +5,10 @@
 </h4> 
 
 <p align="center">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" title="Rocket.Q" src="./.github/tela-4.jpg" width="100%">
+  <img alt="Início no computador: a ilustração, o campo Código da sala com o botão Entrar na sala e o botão Criar sala" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="O início no celular, com os mesmos campos e sem a ilustração" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
 </p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px.</sub></p>
 
 <p align="center">
   <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
@@ -66,7 +68,7 @@ Pré-requisito: Node.js 20 ou superior para rodar o app; 22.12 ou superior para 
 npm install
 npm run dev          # desenvolvimento com recarga automática (node --watch)
 npm start            # produção: node src/server.js
-npm test             # 18 testes de integração (node:test + supertest)
+npm test             # 21 testes de integração (node:test + supertest)
 npx playwright install chromium   # uma vez, para o teste no navegador
 npm run test:e2e     # fluxo no navegador com Playwright e axe (sobe o servidor sozinho, porta 3471; outra com E2E_PORT=3500)
 npm run init-db      # opcional: cria/atualiza o banco; o servidor já faz isso ao subir

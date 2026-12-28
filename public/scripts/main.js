@@ -47,10 +47,22 @@ questionList.addEventListener('click', (event) => {
 })
 roomButton.addEventListener('click', copyRoomCode)
 
+/* A sala sumiu do servidor: avisa no topo e desliga o envio. O texto já escrito continua lá, para copiar. */
+function avisarSalaSumiu() {
+    const alerta = document.createElement('p')
+    alerta.className = 'alert alert-error'
+    alerta.setAttribute('role', 'alert')
+    alerta.textContent = 'Esta sala não existe mais no servidor. Crie outra sala e compartilhe o novo código.'
+    document.querySelector('#room main').prepend(alerta)
+    document.querySelector('#question').readOnly = true
+    document.querySelector('#question-form button[type="submit"]').disabled = true
+}
+
 iniciarAtualizacao({
     roomId,
     lista: questionList,
     aviso: document.querySelector('#questions-status'),
-    dialogoAberto: () => !document.querySelector('.modal-wrapper').hidden
+    dialogoAberto: () => !document.querySelector('.modal-wrapper').hidden,
+    aoSumir: avisarSalaSumiu
 })
 /* fim de main.js */

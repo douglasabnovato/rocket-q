@@ -30,7 +30,11 @@ function validatePassword(value) {
 
 /* Valida o texto da pergunta: 1 a 500 caracteres após remover espaços das pontas. */
 function validateQuestion(value) {
-    const title = String(value ?? '').trim()
+    // A quebra de linha chega do navegador como dois caracteres e estourava o limite; o nulo derrubava a gravação.
+    const title = String(value ?? '')
+        .replace(/\r\n?/g, '\n')
+        .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '')
+        .trim()
     if (title.length < 1 || title.length > 500) {
         throw new AppError('invalid_question', 'Escreva uma pergunta de 1 a 500 caracteres.', 400)
     }

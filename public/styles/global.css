@@ -66,7 +66,7 @@ input, button, .button{
 button, .button{
     font-family: 'Poppins';
     font-weight: 500;
-    line-height: 0;
+    line-height: 1.2;
 
     display: flex;
     align-items: center;
@@ -147,4 +147,11 @@ textarea:focus-visible{
 .alert-error{
     background: #FDE7EA;
     color: #8A1C2E;
+}
+
+/* No celular, campo com letra menor que 16 px faz o iPhone dar zoom ao tocar */
+@media (max-width: 768px){
+    input, textarea{
+        font-size: 16px;
+    }
 }

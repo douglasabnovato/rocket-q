@@ -31,6 +31,7 @@ function createQuestionController({ questionService }) {
                     res.redirect(303, `/room/${roomId}?ok=${RESULT[action]}`)
                 } catch (error) {
                     if (error.code !== 'wrong_password') throw error
+                    res.locals.wrongPassword = true
                     res.redirect(303, `/room/${roomId}?erro=senha`)
                 }
             } catch (error) {
