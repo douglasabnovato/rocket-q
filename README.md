@@ -43,7 +43,7 @@
 - 16/11/2026: o README deixou de citar `https://rocket-q.onrender.com` como demonstração. O endereço responde, mas serve outro HTML, que não é o da `main` (#17).
 - 10/11/2026, PRs #14 e #15: `main` protegida pelo ruleset `principal-protegida`.
 - 06/11/2026, PRs #12 e #13: `nodemon` trocado por `node --watch` (`npm audit` sem alertas) e CI nos PRs para `developer/**`.
-- `docs/MVP.md`: 9 de 10 critérios aplicáveis; **Finalizado: não**. Falta o critério 9, por um alerta do Dependabot no `semver`.
+- `docs/MVP.md`: 10 de 10 critérios aplicáveis; **Finalizado: sim**.
 
 **O que queremos fazer**
 - [#8](https://github.com/douglasabnovato/rocket-q/issues/8) Votar nas perguntas ("também quero saber").
