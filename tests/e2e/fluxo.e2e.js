@@ -50,6 +50,7 @@ async function perguntar(page, texto) {
 
 test('cria a sala, pergunta, recusa a senha errada e marca como lida só com teclado', async ({ page }) => {
     await page.goto('/')
+    await expect(page.getByText('Receba perguntas anônimas do seu público')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Entre como participante' })).toBeVisible()
     await semViolacoes(page)
 
