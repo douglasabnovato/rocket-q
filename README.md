@@ -135,27 +135,27 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 
 - A home da aplicação podendo criar uma sala ou entrar em uma sala já existente
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" title="Rocket.Q" src="./.github/tela-4.jpg" width="400px">
+  <img alt="Início do Rocket.Q: o código da sala com o botão Entrar na sala e o botão Criar sala, ao lado da ilustração" title="Rocket.Q" src="./.github/tela-4.jpg" width="400px">
 </p> 
 
 - Se optar por criar a própria sala, criar uma senha.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" title="Rocket.Q" src="./.github/tela-3.jpg" width="400px">
+  <img alt="Criação de sala: o campo para inserir uma senha e o botão Criar sala, ao lado da ilustração" title="Rocket.Q" src="./.github/tela-3.jpg" width="400px">
 </p> 
 
 - Se optar por entrar em uma sala, inserir o código. Então verá as perguntas e poderá fazer outras.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" title="Rocket.Q" src="./.github/tela-1.jpg" width="400px">
+  <img alt="Sala aberta: o campo Faça sua pergunta e a lista de perguntas com os links Marcar como lida e Excluir" title="Rocket.Q" src="./.github/tela-1.jpg" width="400px">
 </p> 
 
 - Se for o criador da sala, poderá marcar como lida as perguntas.
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" title="Rocket.Q" src="./.github/tela-2.jpg" width="400px">
+  <img alt="Janela Marcar como lida esta pergunta: o campo de senha e os botões Cancelar e Sim, marcar como lida" title="Rocket.Q" src="./.github/tela-2.jpg" width="400px">
 </p> 
 
 - Visualizando as questões no banco de dados
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Estrutura de bd da aplicação" title="Rocket.Q" src="./.github/tela-5.jpg" width="400px">
+  <img alt="Banco SQLite aberto no editor: as tabelas questions e rooms e a consulta com cinco perguntas da sala" title="Rocket.Q" src="./.github/tela-5.jpg" width="400px">
 </p> 
 
 ## 🔖 Detalhes no Notion
@@ -168,7 +168,7 @@ Você pode visualizar o layout do projeto através [desse link](https://www.figm
 
 - seguir o design
 <p align="center">
-  <img alt="Uma aplicação para compartilhar perguntas e respostas" src=".github/capa.png" width="400px">
+  <img alt="Capa do projeto: o título Roquet.q, a frase Next Level Week Together e a tela de início" src=".github/capa.png" width="400px">
 </p> 
 
 ---
