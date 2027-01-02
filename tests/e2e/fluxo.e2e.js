@@ -143,6 +143,38 @@ test('código de sala inexistente mostra o aviso na entrada', async ({ page }) =
     await semViolacoes(page)
 })
 
+/* O axe não olha o filtro do :hover: aqui, as duas cores passam por ele num canvas antes da conta (#25) */
+test('os botões têm contraste de 4,5:1 também com o mouse em cima', async ({ page, context }) => {
+    await page.goto('/')
+    /* As duas cores que só existem dentro da sala entram aqui, para não gastar uma criação de sala */
+    await page.evaluate(() => document.querySelector('main, body').insertAdjacentHTML('afterbegin',
+        '<button class="red">Sim, excluir</button><button class="button grey">Cancelar</button>'))
+    const tela = await context.newPage()
+    for (const nome of ['Entrar na sala', 'Criar sala', 'Sim, excluir', 'Cancelar']) {
+        const botao = page.getByRole('button', { name: nome }).or(page.getByRole('link', { name: nome }))
+        await botao.hover()
+        const cores = await botao.evaluate(async (el) => {
+            await Promise.all(el.getAnimations().map((a) => a.finished))
+            const { color, backgroundColor, filter } = getComputedStyle(el)
+            return { texto: color, fundo: backgroundColor, filtro: filter }
+        })
+        expect(cores.filtro, `${nome}: o mouse muda o botão`).not.toBe('none')
+        const contraste = await tela.evaluate(({ texto, fundo, filtro }) => {
+            const ctx = document.createElement('canvas').getContext('2d')
+            ctx.filter = filtro
+            const luz = (cor) => {
+                ctx.fillStyle = cor
+                ctx.fillRect(0, 0, 20, 20)
+                const [r, g, b] = [...ctx.getImageData(10, 10, 1, 1).data].map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05
+            }
+            const [a, b] = [luz(texto), luz(fundo)]
+            return Math.max(a, b) / Math.min(a, b)
+        }, cores)
+        expect(contraste, nome).toBeGreaterThanOrEqual(4.5)
+    }
+})
+
 test('no celular (375 px) as telas não rolam para o lado e passam no axe @celular', async ({ page }) => {
     const semRolagemLateral = async () => {
         const larguras = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])

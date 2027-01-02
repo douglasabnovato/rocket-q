@@ -81,7 +81,8 @@ button, .button{
 }
 
 button:hover, .button:hover{
-    filter: brightness(1.2);
+    /* Escurece sem perder contraste: clarear deixava o texto em 3,97:1, e no botão vermelho em 3,56:1 (#25) */
+    filter: brightness(.88) contrast(1.15);
 }
 
 button > img,
