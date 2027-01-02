@@ -152,13 +152,16 @@ test('os botões têm contraste de 4,5:1 também com o mouse em cima', async ({ 
     const tela = await context.newPage()
     for (const nome of ['Entrar na sala', 'Criar sala', 'Sim, excluir', 'Cancelar']) {
         const botao = page.getByRole('button', { name: nome }).or(page.getByRole('link', { name: nome }))
+        const parado = await botao.evaluate((el) => getComputedStyle(el).backgroundColor)
         await botao.hover()
         const cores = await botao.evaluate(async (el) => {
             await Promise.all(el.getAnimations().map((a) => a.finished))
             const { color, backgroundColor, filter } = getComputedStyle(el)
             return { texto: color, fundo: backgroundColor, filtro: filter }
         })
-        expect(cores.filtro, `${nome}: o mouse muda o botão`).not.toBe('none')
+        expect(cores.filtro !== 'none' || cores.fundo !== parado, `${nome}: o mouse muda o botão`).toBe(true)
+        /* Cinza lembra um botão desativado: o fundo de "Criar sala" puxa para o azul */
+        if (nome === 'Criar sala') expect(cores).toMatchObject({ fundo: 'rgb(234, 241, 253)', filtro: 'none' })
         const contraste = await tela.evaluate(({ texto, fundo, filtro }) => {
             const ctx = document.createElement('canvas').getContext('2d')
             ctx.filter = filtro

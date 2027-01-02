@@ -98,6 +98,13 @@ button.outlined,
     border: .2rem solid var(--blue);
 }
 
+/* Escurecer deixava o fundo cinza, como o de um botão desativado: azul bem claro, com 4,69:1 (#25) */
+button.outlined:hover,
+.button.outlined:hover{
+    background: #EAF1FD;
+    filter: none;
+}
+
 button.red,
 .button.red{
     background: var(--red);
